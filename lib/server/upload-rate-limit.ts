@@ -38,7 +38,7 @@ const redis = redisUrl && redisToken ? new Redis({ url: redisUrl, token: redisTo
 const ipBurstLimit = redis
   ? new Ratelimit({
       redis,
-      limiter: Ratelimit.slidingWindow(5, '10 m'),
+      limiter: Ratelimit.slidingWindow(30, '10 m'),
       prefix: 'snaphost:upload:ip:burst',
     })
   : null
@@ -46,7 +46,7 @@ const ipBurstLimit = redis
 const anonymousDailyLimit = redis
   ? new Ratelimit({
       redis,
-      limiter: Ratelimit.fixedWindow(3, '24 h'),
+      limiter: Ratelimit.fixedWindow(15, '24 h'),
       prefix: 'snaphost:upload:anonymous:daily',
     })
   : null
@@ -54,7 +54,7 @@ const anonymousDailyLimit = redis
 const freeAccountDailyLimit = redis
   ? new Ratelimit({
       redis,
-      limiter: Ratelimit.fixedWindow(5, '24 h'),
+      limiter: Ratelimit.fixedWindow(50, '24 h'),
       prefix: 'snaphost:upload:account:free:daily',
     })
   : null
@@ -63,7 +63,7 @@ const freeAccountDailyLimit = redis
 const premiumAccountDailyLimit = redis
   ? new Ratelimit({
       redis,
-      limiter: Ratelimit.fixedWindow(50, '24 h'),
+      limiter: Ratelimit.fixedWindow(500, '24 h'),
       prefix: 'snaphost:upload:account:premium:daily',
     })
   : null
@@ -71,7 +71,7 @@ const premiumAccountDailyLimit = redis
 const bundleCreationDailyLimit = redis
   ? new Ratelimit({
       redis,
-      limiter: Ratelimit.fixedWindow(20, '24 h'),
+      limiter: Ratelimit.fixedWindow(50, '24 h'),
       prefix: 'snaphost:bundle:create:daily',
     })
   : null

@@ -33,6 +33,9 @@ export const UPLOAD_ERRORS = {
   /** Free plan active-link cap hit */
   freePlanLimitReached:
     "You've reached your plan's link limit. Delete an old link or upgrade for more.",
+  /** Daily account upload quota hit */
+  dailyUploadLimitReached:
+    "You've reached today's upload limit. Try again tomorrow or upgrade your plan.",
 } as const
 
 // ─── Forms (bug reports via formly.email) ──────────────────
@@ -54,7 +57,7 @@ export const ANON_ERRORS = {
   linkLimitReached:
     "You've reached the 3-link limit for this anonymous session. Delete an existing link or sign up for more.",
   dailyUploadLimitReached:
-    "You've reached the 3 anonymous uploads allowed today from this network. Try again tomorrow or sign in for more uploads.",
+    "You've reached the 15 anonymous uploads allowed today from this network. Try again tomorrow or sign in for more uploads.",
   /** Generic link load failure */
   failedToLoadLinks: "We couldn't load your anonymous links. Refresh the page to try again.",
   /** Generic link delete failure */

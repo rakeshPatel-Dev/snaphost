@@ -61,12 +61,7 @@ export async function POST(request: NextRequest) {
 
         const accountDaily = await limitAccountUploads(userRecord.id, userRecord.tier)
         if (!accountDaily.success) {
-          return rateLimitResponse(
-            accountDaily,
-            userRecord.tier === 'free'
-              ? UPLOAD_ERRORS.freePlanLimitReached
-              : UPLOAD_ERRORS.rateLimited
-          )
+          return rateLimitResponse(accountDaily, UPLOAD_ERRORS.dailyUploadLimitReached)
         }
       }
     }
